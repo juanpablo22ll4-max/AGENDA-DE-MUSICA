@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda de Shows</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Agenda de Shows</h1>
+        <p class="muted">Consulta tus fechas y organiza tus eventos.</p>
+      </div>
+      <button class="primary" id="new" type="button">+ Nuevo show</button>
+    </header>
+
+    <div class="layout">
+      <section class="panel" aria-labelledby="month">
+        <div class="bar">
+          <h2 id="month"></h2>
+          <div>
+            <button id="prev" type="button" aria-label="Mes anterior">‹</button>
+            <button id="today" type="button">Hoy</button>
+            <button id="next" type="button" aria-label="Mes siguiente">›</button>
+          </div>
+        </div>
+
+        <div class="calendar" id="calendar" role="group" aria-label="Calendario mensual"></div>
+
+        <div class="detail">
+          <h2 id="selected"></h2>
+          <div id="events"></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="formTitle">
+        <h2 id="formTitle">Reservar fecha</h2>
+
+        <form id="form">
+          <label>
+            Show o cliente
+            <input name="title" required maxlength="120" placeholder="Nombre del evento">
+          </label>
+
+          <label>
+            Fecha
+            <input type="date" name="date" required>
+          </label>
+
+          <div class="pair">
+            <label>
+              Hora de inicio
+              <input type="time" name="start">
+            </label>
+            <label>
+              Hora de fin
+              <input type="time" name="end">
+            </label>
+          </div>
+
+          <label>
+            Lugar
+            <input name="venue" maxlength="180" placeholder="Salón o dirección">
+          </label>
+
+          <label>
+            Contacto
+            <input name="contact" maxlength="120" placeholder="Nombre, teléfono o correo">
+          </label>
+
+          <label>
+            Estado
+            <select name="status">
+              <option>Confirmado</option>
+              <option>Pendiente</option>
+            </select>
+          </label>
+
+          <label>
+            Detalles
+            <textarea name="notes" rows="3" maxlength="2000"
+              placeholder="Llegada, montaje u otros detalles"></textarea>
+          </label>
+
+          <p id="warning" class="warning" hidden aria-live="polite"></p>
+
+          <div class="actions">
+            <button type="submit" class="primary" id="save">Guardar show</button>
+            <button type="button" id="cancel" hidden>Cancelar edición</button>
+          </div>
+        </form>
+
+        <p id="message" role="status"></p>
+        <footer><small>Tus reservas se guardan en este navegador.</small></footer>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
